@@ -52,7 +52,7 @@ type CliDependencies = {
 
 // assets/ sits at the package root: two levels up from dist/src/cli.js, one from src/cli.ts.
 const readPackagedIcon = async () : Promise<Uint8Array> => {
-    const here = path.dirname(new URL(import.meta.url).pathname);
+    const here = import.meta.dirname;
 
     for (const root of [ path.resolve(here, '..', '..'), path.resolve(here, '..') ]) {
         try {
